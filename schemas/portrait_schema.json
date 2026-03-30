@@ -1,0 +1,585 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://patternwork/schemas/portrait_schema.json",
+  "title": "Patternwork Portrait Model",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "portrait_meta",
+    "signal_envelope",
+    "core_regulatory_image",
+    "load_movement",
+    "scenario_specialization_map",
+    "sequence_image",
+    "state_movement_image",
+    "body_signature_map",
+    "cognitive_somatic_split_map",
+    "relational_image",
+    "recognition_anchors",
+    "secure_capacity_openings",
+    "unresolved_tensions",
+    "forbidden_overreads",
+    "writing_guidance"
+  ],
+  "properties": {
+    "portrait_meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "portrait_id",
+        "source_assessment_id",
+        "source_version",
+        "generated_at",
+        "generator_stage",
+        "input_objects"
+      ],
+      "properties": {
+        "portrait_id": { "type": "string" },
+        "source_assessment_id": { "type": "string" },
+        "source_version": { "type": "string" },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "generator_stage": { "type": "string" },
+        "input_objects": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "signal_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_signal",
+        "secondary_signal",
+        "somatic_signal",
+        "impulse_signal",
+        "overall_confidence",
+        "coverage_limitations",
+        "narrowing_flags"
+      ],
+      "properties": {
+        "primary_signal": { "$ref": "#/$defs/signalChannel" },
+        "secondary_signal": { "$ref": "#/$defs/signalChannel" },
+        "somatic_signal": { "$ref": "#/$defs/signalChannel" },
+        "impulse_signal": { "$ref": "#/$defs/signalChannel" },
+        "overall_confidence": {
+          "type": "string",
+          "enum": ["low", "moderate", "high"]
+        },
+        "coverage_limitations": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "narrowing_flags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "core_regulatory_image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dominant_pattern",
+        "secondary_patterns",
+        "architecture_shape",
+        "structural_image",
+        "confidence",
+        "evidence_basis"
+      ],
+      "properties": {
+        "dominant_pattern": { "$ref": "#/$defs/patternSummary" },
+        "secondary_patterns": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/patternSummary" }
+        },
+        "architecture_shape": {
+          "type": "string",
+          "enum": ["narrow", "moderate", "differentiated", "mixed"]
+        },
+        "structural_image": { "type": "string" },
+        "confidence": {
+          "type": "string",
+          "enum": ["low", "moderate", "high"]
+        },
+        "evidence_basis": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "load_movement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mild_profile",
+        "moderate_profile",
+        "high_profile",
+        "shift_summaries",
+        "interpretive_alternatives"
+      ],
+      "properties": {
+        "mild_profile": { "$ref": "#/$defs/patternSummary" },
+        "moderate_profile": { "$ref": "#/$defs/patternSummary" },
+        "high_profile": { "$ref": "#/$defs/patternSummary" },
+        "shift_summaries": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/shiftSummary" }
+        },
+        "interpretive_alternatives": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/interpretiveAlternative" }
+        }
+      }
+    },
+    "scenario_specialization_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "consistent_domains",
+        "divergent_domains",
+        "specialization_summary"
+      ],
+      "properties": {
+        "consistent_domains": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/domainPattern" }
+        },
+        "divergent_domains": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/domainPattern" }
+        },
+        "specialization_summary": { "type": "string" }
+      }
+    },
+    "sequence_image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "top_sequences",
+        "top_cascades",
+        "loop_tendencies",
+        "endpoint_tendencies",
+        "confidence"
+      ],
+      "properties": {
+        "top_sequences": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sequencePattern" }
+        },
+        "top_cascades": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sequencePattern" }
+        },
+        "loop_tendencies": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/loopTendency" }
+        },
+        "endpoint_tendencies": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/patternSummary" }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["low", "moderate", "high"]
+        }
+      }
+    },
+    "state_movement_image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseline_approximation",
+        "activation_ladder",
+        "common_transitions",
+        "state_shape",
+        "ambiguities"
+      ],
+      "properties": {
+        "baseline_approximation": { "$ref": "#/$defs/stateSummary" },
+        "activation_ladder": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/stateSummary" }
+        },
+        "common_transitions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/stateTransition" }
+        },
+        "state_shape": {
+          "type": "string",
+          "enum": ["linear", "oscillatory", "mixed", "unclear"]
+        },
+        "ambiguities": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "body_signature_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dominant_zones",
+        "family_zone_patterns",
+        "strategy_zone_patterns",
+        "body_signature_shape",
+        "coverage_note"
+      ],
+      "properties": {
+        "dominant_zones": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/bodyZoneSummary" }
+        },
+        "family_zone_patterns": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/familyZonePattern" }
+        },
+        "strategy_zone_patterns": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/strategyZonePattern" }
+        },
+        "body_signature_shape": {
+          "type": "string",
+          "enum": ["concentrated", "differentiated", "mixed", "thin"]
+        },
+        "coverage_note": { "type": "string" }
+      }
+    },
+    "cognitive_somatic_split_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "divergence_rate",
+        "major_split_clusters",
+        "representative_splits",
+        "split_summary",
+        "ambiguity_note"
+      ],
+      "properties": {
+        "divergence_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "major_split_clusters": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/splitCluster" }
+        },
+        "representative_splits": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/representativeSplit" }
+        },
+        "split_summary": { "type": "string" },
+        "ambiguity_note": { "type": "string" }
+      }
+    },
+    "relational_image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relational_core",
+        "contact_openings",
+        "threat_organization",
+        "context_sensitivity",
+        "relational_tensions"
+      ],
+      "properties": {
+        "relational_core": { "type": "string" },
+        "contact_openings": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "threat_organization": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "context_sensitivity": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "relational_tensions": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "recognition_anchors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/recognitionAnchor" }
+    },
+    "secure_capacity_openings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supported_capacities",
+        "limited_but_real_openings",
+        "strength_limits"
+      ],
+      "properties": {
+        "supported_capacities": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "limited_but_real_openings": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "strength_limits": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "unresolved_tensions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/unresolvedTension" }
+    },
+    "forbidden_overreads": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "writing_guidance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preferred_recognition_mode",
+        "abstraction_ceiling",
+        "foreground_elements",
+        "background_elements",
+        "theatre_risks",
+        "section_pressure_risks"
+      ],
+      "properties": {
+        "preferred_recognition_mode": { "type": "string" },
+        "abstraction_ceiling": {
+          "type": "string",
+          "enum": ["low", "moderate", "high"]
+        },
+        "foreground_elements": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "background_elements": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "theatre_risks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "section_pressure_risks": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "signalChannel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "note"],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["thin", "adequate", "rich"]
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "patternSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "meaning"],
+      "properties": {
+        "label": { "type": "string" },
+        "meaning": { "type": "string" },
+        "confidence": {
+          "type": "string",
+          "enum": ["low", "moderate", "high"]
+        }
+      }
+    },
+    "shiftSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "description"],
+      "properties": {
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "interpretiveAlternative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topic", "supported_readings"],
+      "properties": {
+        "topic": { "type": "string" },
+        "supported_readings": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string" }
+        },
+        "forbidden_resolution": { "type": "string" }
+      }
+    },
+    "domainPattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "dominant_pattern", "summary"],
+      "properties": {
+        "domain": { "type": "string" },
+        "dominant_pattern": { "type": "string" },
+        "summary": { "type": "string" },
+        "confidence": {
+          "type": "string",
+          "enum": ["low", "moderate", "high"]
+        }
+      }
+    },
+    "sequencePattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sequence", "summary"],
+      "properties": {
+        "sequence": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "summary": { "type": "string" },
+        "confidence": {
+          "type": "string",
+          "enum": ["low", "moderate", "high"]
+        }
+      }
+    },
+    "loopTendency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "summary"],
+      "properties": {
+        "label": { "type": "string" },
+        "summary": { "type": "string" }
+      }
+    },
+    "stateSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "summary"],
+      "properties": {
+        "label": { "type": "string" },
+        "summary": { "type": "string" }
+      }
+    },
+    "stateTransition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from_state", "to_state", "summary"],
+      "properties": {
+        "from_state": { "type": "string" },
+        "to_state": { "type": "string" },
+        "summary": { "type": "string" }
+      }
+    },
+    "bodyZoneSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zone", "summary"],
+      "properties": {
+        "zone": { "type": "string" },
+        "summary": { "type": "string" }
+      }
+    },
+    "familyZonePattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "zones", "summary"],
+      "properties": {
+        "family": { "type": "string" },
+        "zones": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "summary": { "type": "string" }
+      }
+    },
+    "strategyZonePattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy", "zones", "summary"],
+      "properties": {
+        "strategy": { "type": "string" },
+        "zones": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "summary": { "type": "string" }
+      }
+    },
+    "splitCluster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "summary"],
+      "properties": {
+        "domain": { "type": "string" },
+        "summary": { "type": "string" }
+      }
+    },
+    "representativeSplit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mind_state", "body_impulse", "summary"],
+      "properties": {
+        "mind_state": { "type": "string" },
+        "body_impulse": { "type": "string" },
+        "summary": { "type": "string" }
+      }
+    },
+    "recognitionAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["anchor_text", "evidence_basis", "confidence", "usable_in"],
+      "properties": {
+        "anchor_text": { "type": "string" },
+        "evidence_basis": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["low", "moderate", "high"]
+        },
+        "usable_in": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "overreach_risk": {
+          "type": "string",
+          "enum": ["none", "low", "moderate", "high"]
+        }
+      }
+    },
+    "unresolvedTension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tension_id", "topic", "supported_readings", "must_preserve_in"],
+      "properties": {
+        "tension_id": { "type": "string" },
+        "topic": { "type": "string" },
+        "supported_readings": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string" }
+        },
+        "forbidden_resolution": { "type": "string" },
+        "must_preserve_in": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

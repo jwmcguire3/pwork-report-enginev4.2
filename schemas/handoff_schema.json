@@ -1,0 +1,528 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://patternwork/schemas/handoff_schema.json",
+  "title": "Patternwork Assessment Handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "signal_quality",
+    "primary_patterns",
+    "sequence_patterns",
+    "scenario_family_patterns",
+    "context_splits",
+    "somatic_map",
+    "impulse_map",
+    "axis_routing",
+    "interpretive_flags",
+    "unresolved_tensions"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "question_count", "timestamp", "parser_version"],
+      "properties": {
+        "version": { "type": "string" },
+        "question_count": { "type": "integer", "minimum": 1 },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "parser_version": { "type": "string" }
+      }
+    },
+    "signal_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_coverage",
+        "secondary_richness",
+        "somatic_participation",
+        "impulse_participation",
+        "note_participation",
+        "overall_channel_summary"
+      ],
+      "properties": {
+        "primary_coverage": { "$ref": "#/$defs/primaryCoverage" },
+        "secondary_richness": { "$ref": "#/$defs/richnessMetric" },
+        "somatic_participation": { "$ref": "#/$defs/participationMetric" },
+        "impulse_participation": { "$ref": "#/$defs/impulseParticipationMetric" },
+        "note_participation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["questions_with_notes", "percentage"],
+          "properties": {
+            "questions_with_notes": { "type": "integer", "minimum": 0 },
+            "percentage": { "type": "number", "minimum": 0, "maximum": 100 }
+          }
+        },
+        "overall_channel_summary": { "type": "string" }
+      }
+    },
+    "primary_patterns": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["global_distribution", "by_load", "load_shifts"],
+      "properties": {
+        "global_distribution": { "$ref": "#/$defs/strategyDistributionWithDominance" },
+        "by_load": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mild", "moderate", "high"],
+          "properties": {
+            "mild": { "$ref": "#/$defs/loadDistribution" },
+            "moderate": { "$ref": "#/$defs/loadDistribution" },
+            "high": { "$ref": "#/$defs/loadDistribution" }
+          }
+        },
+        "load_shifts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mild_to_moderate", "mild_to_high", "moderate_to_high"],
+          "properties": {
+            "mild_to_moderate": { "$ref": "#/$defs/loadShift" },
+            "mild_to_high": { "$ref": "#/$defs/loadShift" },
+            "moderate_to_high": { "$ref": "#/$defs/loadShift" }
+          }
+        }
+      }
+    },
+    "sequence_patterns": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recurring_sequences",
+        "top_3_sequences",
+        "cascade_patterns",
+        "sequence_confidence"
+      ],
+      "properties": {
+        "recurring_sequences": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/recurringSequence" }
+        },
+        "top_3_sequences": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/simpleSequenceCount" }
+        },
+        "cascade_patterns": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["patterns"],
+          "properties": {
+            "patterns": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/cascadePattern" }
+            }
+          }
+        },
+        "sequence_confidence": {
+          "type": "string",
+          "enum": ["low", "moderate", "high"]
+        }
+      }
+    },
+    "scenario_family_patterns": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["cross_family_comparison"],
+      "properties": {
+        "cross_family_comparison": { "$ref": "#/$defs/crossFamilyComparison" }
+      },
+      "patternProperties": {
+        "^(?!cross_family_comparison$).+$": { "$ref": "#/$defs/scenarioFamilyPattern" }
+      }
+    },
+    "context_splits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["splits", "implied_splits"],
+      "properties": {
+        "splits": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/contextSplit" }
+        },
+        "implied_splits": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": ["pattern_note"],
+            "properties": {
+              "pattern_note": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "somatic_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zone_frequency", "zone_by_scenario_family", "zone_by_primary", "coverage_note"],
+      "properties": {
+        "zone_frequency": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "zone_by_scenario_family": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "zone_by_primary": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "coverage_note": { "type": "string" }
+      }
+    },
+    "impulse_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["impulse_distribution", "impulse_by_scenario_family", "cognitive_somatic_divergences"],
+      "properties": {
+        "impulse_distribution": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "impulse_by_scenario_family": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "cognitive_somatic_divergences": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["divergences", "divergence_count", "convergence_count", "divergence_rate"],
+          "properties": {
+            "divergences": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/divergenceItem" }
+            },
+            "divergence_count": { "type": "integer", "minimum": 0 },
+            "convergence_count": { "type": "integer", "minimum": 0 },
+            "divergence_rate": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      }
+    },
+    "axis_routing": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "interpretive_flags": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/flagObject"
+      }
+    },
+    "unresolved_tensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tensions"],
+      "properties": {
+        "tensions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/tensionItem" }
+        }
+      }
+    },
+    "secure_capacity_markers": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "primaryCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_answered",
+        "dominant",
+        "secondary_dominant",
+        "dominant_ratio",
+        "distribution_evenness"
+      ],
+      "properties": {
+        "total_answered": { "type": "integer", "minimum": 0 },
+        "dominant": { "type": "string" },
+        "secondary_dominant": { "type": "string" },
+        "dominant_ratio": { "type": "number", "minimum": 0 },
+        "distribution_evenness": { "type": "string" }
+      }
+    },
+    "richnessMetric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["questions_with_secondaries", "questions_with_2plus_secondaries", "percentage", "assessment"],
+      "properties": {
+        "questions_with_secondaries": { "type": "integer", "minimum": 0 },
+        "questions_with_2plus_secondaries": { "type": "integer", "minimum": 0 },
+        "percentage": { "type": "number", "minimum": 0, "maximum": 100 },
+        "assessment": { "type": "string", "enum": ["thin", "adequate", "rich"] }
+      }
+    },
+    "participationMetric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["questions_with_somatic", "percentage", "assessment"],
+      "properties": {
+        "questions_with_somatic": { "type": "integer", "minimum": 0 },
+        "percentage": { "type": "number", "minimum": 0, "maximum": 100 },
+        "clustering": { "type": ["string", "null"] },
+        "assessment": { "type": "string", "enum": ["thin", "adequate", "rich"] },
+        "sparse_note": { "type": ["string", "null"] }
+      }
+    },
+    "impulseParticipationMetric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eligible_questions", "questions_with_impulse", "percentage", "assessment"],
+      "properties": {
+        "eligible_questions": { "type": "integer", "minimum": 0 },
+        "questions_with_impulse": { "type": "integer", "minimum": 0 },
+        "percentage": { "type": "number", "minimum": 0, "maximum": 100 },
+        "assessment": { "type": "string", "enum": ["thin", "adequate", "rich"] }
+      }
+    },
+    "strategyDistributionWithDominance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["A", "B", "C", "D", "E", "F", "dominant", "secondary_dominant", "dominant_ratio"],
+      "properties": {
+        "A": { "type": "integer", "minimum": 0 },
+        "B": { "type": "integer", "minimum": 0 },
+        "C": { "type": "integer", "minimum": 0 },
+        "D": { "type": "integer", "minimum": 0 },
+        "E": { "type": "integer", "minimum": 0 },
+        "F": { "type": "integer", "minimum": 0 },
+        "dominant": { "type": "string" },
+        "secondary_dominant": { "type": "string" },
+        "dominant_ratio": { "type": "number", "minimum": 0 }
+      }
+    },
+    "loadDistribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["A", "B", "C", "D", "E", "F", "dominant", "question_count"],
+      "properties": {
+        "A": { "type": "integer", "minimum": 0 },
+        "B": { "type": "integer", "minimum": 0 },
+        "C": { "type": "integer", "minimum": 0 },
+        "D": { "type": "integer", "minimum": 0 },
+        "E": { "type": "integer", "minimum": 0 },
+        "F": { "type": "integer", "minimum": 0 },
+        "dominant": { "type": "string" },
+        "question_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "loadShift": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shift_detected", "from", "to", "description"],
+      "properties": {
+        "shift_detected": { "type": "boolean" },
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "recurringSequence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sequence", "count", "questions", "load_distribution", "scenario_families"],
+      "properties": {
+        "sequence": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "count": { "type": "integer", "minimum": 0 },
+        "questions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "load_distribution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mild", "moderate", "high"],
+          "properties": {
+            "mild": { "type": "integer", "minimum": 0 },
+            "moderate": { "type": "integer", "minimum": 0 },
+            "high": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "scenario_families": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "simpleSequenceCount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sequence", "count"],
+      "properties": {
+        "sequence": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "cascadePattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sequence", "count", "questions"],
+      "properties": {
+        "sequence": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "count": { "type": "integer", "minimum": 0 },
+        "questions": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "scenarioFamilyPattern": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "questions",
+        "question_count",
+        "load_range",
+        "primary_distribution",
+        "dominant_strategy",
+        "dominant_strategy_name",
+        "alignment",
+        "common_sequences",
+        "somatic_clustering",
+        "notable_pattern"
+      ],
+      "properties": {
+        "questions": {
+          "type": "array",
+          "items": { "type": ["integer", "string"] }
+        },
+        "question_count": { "type": "integer", "minimum": 0 },
+        "load_range": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "primary_distribution": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "dominant_strategy": { "type": "string" },
+        "dominant_strategy_name": { "type": "string" },
+        "alignment": { "type": "number", "minimum": 0, "maximum": 100 },
+        "common_sequences": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "somatic_clustering": { "type": "string" },
+        "notable_pattern": { "type": "string" }
+      }
+    },
+    "crossFamilyComparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "consistent_families",
+        "divergent_families",
+        "distinct_dominant_strategies",
+        "strategy_repertoire",
+        "strategy_repertoire_note"
+      ],
+      "properties": {
+        "consistent_families": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "divergent_families": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "family",
+              "family_dominant",
+              "family_dominant_name",
+              "global_dominant",
+              "global_dominant_name",
+              "note"
+            ],
+            "properties": {
+              "family": { "type": "string" },
+              "family_dominant": { "type": "string" },
+              "family_dominant_name": { "type": "string" },
+              "global_dominant": { "type": "string" },
+              "global_dominant_name": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "distinct_dominant_strategies": { "type": "integer", "minimum": 0 },
+        "strategy_repertoire": { "type": "string" },
+        "strategy_repertoire_note": { "type": "string" }
+      }
+    },
+    "contextSplit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question", "scenario", "context_a", "context_b", "response", "response_name", "secondaries"],
+      "properties": {
+        "question": { "type": ["integer", "string"] },
+        "scenario": { "type": "string" },
+        "context_a": { "type": "string" },
+        "context_b": { "type": "string" },
+        "response": { "type": "string" },
+        "response_name": { "type": "string" },
+        "secondaries": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "divergenceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question", "scenario", "primary", "primary_meaning", "impulse", "impulse_category", "note"],
+      "properties": {
+        "question": { "type": ["integer", "string"] },
+        "scenario": { "type": "string" },
+        "primary": { "type": "string" },
+        "primary_meaning": { "type": "string" },
+        "impulse": { "type": "string" },
+        "impulse_category": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "flagObject": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["detected", "criterion"],
+      "properties": {
+        "detected": { "type": "boolean" },
+        "criterion": { "type": "string" }
+      }
+    },
+    "tensionItem": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "type", "description"],
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "description": { "type": "string" },
+        "report_guidance": { "type": "string" }
+      }
+    }
+  }
+}
